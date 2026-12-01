@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GLI-S / GLI-M 全球流动性指数，以及 GLI-S 与 TQQQ 的 Z-Score 对比。">
+  <meta name="theme-color" content="#080d13">
+  <title>GLI COMPASS · 流动性日频坐标</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">G</span><span class="brand-text"><b>GLI COMPASS</b><small>GLOBAL LIQUIDITY MONITOR</small></span></a>
+    <div class="top-right">
+      <span class="top-note">GLI-S · GLI-M · TQQQ</span>
+      <span class="status-pill"><i></i>数据截至 <b id="asOf">—</b></span>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="页面导航">
+    <a href="#chart" class="active">GLI 走势</a>
+    <a href="#ndx">TQQQ 对比</a>
+    <a href="#quadrant">四象限</a>
+    <a href="#method">方法与边界</a>
+    <span class="nav-note">STOCK · MOMENTUM · TQQQ</span>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>GLOBAL LIQUIDITY INDEX · DAILY</div>
+        <h1>全球流动性，<br><em>一个日频坐标。</em></h1>
+        <p>用央行政策、美元、信用、跨境资金与融资条件五组日频代理，合成 GLI-S 存量与 GLI-M 边际。它不预测市场，但把“钱是变多还是变少”画成一条线。</p>
+        <div class="hero-tags"><span>五模块 25/25/20/15/15</span><span>GLI-S</span><span>GLI-M</span><span>日频</span></div>
+      </div>
+      <div class="hero-read card">
+        <div class="hero-read-head"><span class="micro">CURRENT READING</span><span class="regime" id="regime">—</span></div>
+        <div class="gli-pair">
+          <div><span>GLI-S · 存量</span><b id="gliS">—</b><small>/ 100</small></div>
+          <div><span>GLI-M · 边际</span><b id="gliM">—</b><small>/ 100</small></div>
+        </div>
+        <div class="hero-mini">
+          <div><span>1M 变化</span><b id="oneM">—</b></div>
+          <div><span>3M 变化</span><b id="threeM">—</b></div>
+          <div><span>历史分位</span><b id="pctS">—</b></div>
+        </div>
+        <p class="hero-quad" id="heroQuad">—</p>
+      </div>
+    </section>
+
+    <div class="proxy-note">
+      <b>GLI-Market v0.1</b> · PDF 完整版需要央行资产负债表、BIS 跨境债权与 IMF COFER；本站使用可每日获取的市场代理，不把它当成“全球流动性总量”。
+    </div>
+
+    <section id="chart" class="section">
+      <div class="section-head">
+        <div><span class="kicker">01 / INDEX</span><h2>GLI-S 与 GLI-M</h2></div>
+        <p>GLI-S 衡量流动性存量，GLI-M 衡量过去 1/3/6 个月的变化速度。两条线同时看，才知道“水平高”与“方向好”是不是一回事。</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div class="chart-title"><span class="micro">DAILY INDEX</span><h3>全球流动性指数</h3></div>
+          <div class="range-tabs" id="rangeTabs">
+            <button data-range="1y">1年</button>
+            <button data-range="2y">2年</button>
+            <button data-range="3y">3年</button>
+            <button data-range="5y">5年</button>
+            <button data-range="8y">8年</button>
+            <button data-range="10y">10年</button>
+            <button data-range="all" class="is-active">全部</button>
+          </div>
+          <span class="wheel-hint">滚轮缩放</span>
+        </div>
+        <div class="legend"><span><i style="background:#e3b46a"></i>GLI-S 存量</span><span><i class="dashed" style="background:#55c7b2"></i>GLI-M 边际</span><span class="legend-note">50 = 中性</span></div>
+        <div class="chart-wrap"><canvas id="gliChart"></canvas></div>
+        <div class="chart-foot"><span id="chartFoot">—</span><span>0–100 · 50 为中性 · 日频</span></div>
+      </div>
+    </section>
+
+    <section id="ndx" class="section">
+      <div class="section-head">
+        <div><span class="kicker">02 / TQQQ · 3X</span><h2>GLI 和 TQQQ，怎么一起动</h2></div>
+        <p>两条线都做 Z-Score 标准化（均值 0 / 标准差 1），把不同量纲放到同一把尺子上；TQQQ 是 3 倍做多纳指100 的 ETF。</p>
+      </div>
+      <div class="card ndx-card">
+        <div class="chart-head">
+          <div class="chart-title"><span class="micro">GLI-S vs TQQQ</span><h3>流动性与 TQQQ <small>Z-Score 标准化 · 3倍做多纳指100</small></h3></div>
+          <div class="ndx-controls">
+            <div class="range-tabs" id="ndxRangeTabs">
+              <button data-range="1y">1年</button>
+              <button data-range="2y">2年</button>
+              <button data-range="3y">3年</button>
+              <button data-range="5y">5年</button>
+              <button data-range="8y">8年</button>
+              <button data-range="10y">10年</button>
+              <button data-range="all" class="is-active">全部</button>
+            </div>
+            <span class="wheel-hint">滚轮缩放</span>
+            <div class="ndx-badges">
+              <span>日相关 <b id="ndxDaily">—</b></span>
+              <span>月相关 <b id="ndxMonthly">—</b></span>
+              <span>60日 <b id="ndx60">—</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap ndx-wrap"><canvas id="ndxChart"></canvas></div>
+        <div class="line-legend"><span><i class="swatch gold"></i>GLI-S</span><span><i class="swatch blue"></i>TQQQ</span><span>Z-Score 标准化 · 均值 0 / 标准差 1</span></div>
+        <div class="chart-foot"><span id="ndxFoot">—</span><span>上：Z-Score 标准化 · 下方数字为滚动相关</span></div>
+      </div>
+    </section>
+
+    <section id="quadrant" class="section">
+      <div class="section-head">
+        <div><span class="kicker">03 / QUADRANT</span><h2>存量和边际，四象限</h2></div>
+        <p>横轴 GLI-S，纵轴 GLI-M。以 50 为分界，分成全面宽松、高位收缩、流动性复苏、低位收缩四个状态。</p>
+      </div>
+      <div class="quad-layout">
+        <div class="card quad-card">
+          <div class="quad-labels"><span class="q-tl">高位收缩</span><span class="q-tr">全面宽松</span><span class="q-bl">低位收缩</span><span class="q-br">流动性复苏</span></div>
+          <div class="quad-chart"><canvas id="quadChart"></canvas></div>
+          <div class="chart-foot"><span id="quadFoot">—</span><span>近 2 年轨迹 · 大点 = 当前</span></div>
+        </div>
+        <div class="card quad-read">
+          <span class="micro">CURRENT QUADRANT</span>
+          <h3 id="quadTitle">—</h3>
+          <p id="quadBody">—</p>
+          <div class="quad-stats">
+            <div><span>GLI-S</span><b id="quadS">—</b></div>
+            <div><span>GLI-M</span><b id="quadM">—</b></div>
+            <div><span>1M</span><b id="quad1M">—</b></div>
+            <div><span>3M</span><b id="quad3M">—</b></div>
+          </div>
+          <p class="quad-note">四象限的“高/低”是相对 50 的简化刻度；完整版应按历史分布动态确定。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section method">
+      <div class="section-head">
+        <div><span class="kicker">04 / METHOD</span><h2>方法与边界</h2></div>
+        <p>两图一页，数据每日更新。完整版与代理版的口径必须分开看。</p>
+      </div>
+      <div class="method-grid">
+        <div class="card method-card">
+          <div class="card-head"><div><span class="micro">SOURCES</span><h3>数据来源</h3></div></div>
+          <div class="source-list" id="sourceList"></div>
+          <div class="method-note" id="audit">—</div>
+        </div>
+        <div class="card method-card">
+          <div class="card-head"><div><span class="micro">NOTES</span><h3>口径与边界</h3></div></div>
+          <div class="note-list" id="noteList"></div>
+        </div>
+      </div>
+      <div class="warning">
+        <b>重要</b>：GLI-Market 使用市场代理，不是央行资产负债表完整核算。GLI-S 当前快照从 2015-04 开始、GLI-M 从 2020-11 开始；TQQQ 是 3 倍杠杆 ETF，有每日再平衡与波动衰减。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark small">G</span><span><b>GLI COMPASS</b><small>Liquidity, in one line.</small></span></div>
+    <span>© 2026 GLI COMPASS · 不构成投资建议</span>
+  </footer>
+
+  <script src="data/gli.js"></script>
+  <script src="assets/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
